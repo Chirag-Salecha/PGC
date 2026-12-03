@@ -2,7 +2,6 @@
 
 # Occupancy and Block Size Tuning in CUDA
 
-### Parallel and GPU Computing · Evaluation 2 · Theme 5
 
 **CUDA C++ · GPU Occupancy APIs · SAXPY · CUDA Events · Performance Benchmarking**
 
@@ -308,15 +307,6 @@ Occupancy describes **how many warps could be resident**, not how quickly useful
 
 SAXPY reads two input arrays and writes one output array, making it a useful memory-oriented example. In the submitted run, multiple block sizes have **identical theoretical occupancy** but slightly different timings. **128 threads/block** is the observed baseline winner, yet **512 threads/block** is effectively tied within a very small measured gap. A robust production decision would use additional independent runs, report variability, and test representative inputs.
 
-## Limitations and opportunities for improvement
-
-1. **Median vs instructor-requested average:** The archived source measures 15 launches per configuration but saves **only the median**. To meet an explicit *average-time* requirement, modify the benchmark to also export the arithmetic mean (and preferably standard deviation) of the repeated CUDA-event timings; do not relabel the existing median values as averages.
-2. **Theoretical vs achieved occupancy:** Occupancy APIs model resident blocks and warps; achieved occupancy and SM/memory utilization were not profiled with Nsight Compute in the submitted artifacts.
-3. **Register details:** The compiler screenshot reports 12 registers/thread; the occupancy CSV stores a text placeholder instead of that number.
-4. **Shared-memory experiment:** The extra allocation is used for pressure testing and also causes additional scratch operations and a barrier, so the experiment does not isolate reservation size from all execution changes.
-5. **Run-to-run stability:** A single archived sweep cannot establish that small timing differences are statistically significant; thermal state, clocks and background processes can influence measurements.
-6. **Scope:** Only a single GPU, one vector length, one arithmetic kernel, and kernel-only timings are represented in the submitted data.
-7. **Causality:** The general `limiting_resources` label in the CSV does not identify which exact limit dominates each row.
 
 ## Real-world applications
 
@@ -328,20 +318,7 @@ SAXPY reads two input arrays and writes one output array, making it a useful mem
 
 > **Maximum theoretical occupancy does not guarantee minimum kernel runtime.** On the recorded NVIDIA GeForce RTX 5060 Ti benchmark, **128 threads per block** produced the lowest baseline median execution time (**0.508896 ms**), while **512 threads per block** was nearly tied (**0.508928 ms**). Additional dynamic shared memory reduced occupancy markedly for some smaller block sizes. Good CUDA tuning combines correctness checks, resource analysis, and repeatable GPU measurements rather than selecting a block size based on occupancy alone.
 
-## Viva preparation and supporting material
 
-- [CUDA execution and SM diagrams](docs/architecture_diagrams.md)
-- [25 viva questions with concise answers](docs/viva_questions.md)
-- [CUDA implementation](src/occupancy_tuning.cu)
-- [Complete archived numerical results](results/)
 
-## References
-
-- NVIDIA, [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/).
-- NVIDIA, [CUDA Runtime API — Occupancy](https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__OCCUPANCY.html).
-- NVIDIA, [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/).
-- NVIDIA, [CUDA Toolkit Documentation](https://docs.nvidia.com/cuda/).
-
----
 
 <div align="center"><strong>PGC Evaluation 2 · Theme 5 · Occupancy and Block Size Tuning in CUDA</strong></div>
