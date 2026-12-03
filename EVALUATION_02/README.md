@@ -321,4 +321,3 @@ SAXPY reads two input arrays and writes one output array, making it a useful mem
 
 
 
-<div align="center"><strong>PGC Evaluation 2 · Theme 5 · Occupancy and Block Size Tuning in CUDA</strong></div>
