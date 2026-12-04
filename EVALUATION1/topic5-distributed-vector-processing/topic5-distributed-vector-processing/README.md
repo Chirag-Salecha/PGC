@@ -1,5 +1,4 @@
 Distributed Vector Processing Using MPI
-### Parallel Computing Mini-Project & Lab Evaluation Repository
 ## 1.Team Members
 
 | Sl. No. | Name |
