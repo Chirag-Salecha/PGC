@@ -107,5 +107,3 @@ For CUDA support, install the PyTorch build compatible with your NVIDIA driver a
 ## Conclusion
 The experiment demonstrates a memory-efficiency advantage for AMP on this MNIST CNN workload. However, AMP did not consistently improve training speed or preserve the best observed accuracy across all batch sizes. The appropriate precision mode depends on whether the priority is memory savings, throughput, or accuracy.
 
-**Experiment:** 8 – Mixed Precision Training  
-**Repository:** https://github.com/Sankalp2772/PGC-L8-Mixed-Precision-Lab
