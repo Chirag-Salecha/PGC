@@ -1,0 +1,126 @@
+=========================================================
+                    PIPEOPT FRAMEWORK
+      Adaptive Microbatch and Pipeline Scheduling
+=========================================================
+Mode: full | Timestamp: 20261221_225046
+Log file: logs\demo_full_20261221_225046.log
+
+[1/8] HARDWARE DETECTION
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU (6144 MiB, CC 8.6)
+PyTorch: 2.15.0+cu132 | CUDA runtime: 13.2 | Available: True
+Physical GPU count: 1 | Multi-GPU pipeline supported: False
+Device: CUDA
+nvidia-smi: 596.08, 0 %, 0 MiB, 6144 MiB
+
+[2/8] PIPELINE SCHEDULING (SIMULATED: P=4, M=8, comm=0.0)
+  GPipe                   : COMPLETED | makespan=22.00 | util=72.73% | idle=24.00 | comm_hops=48
+  1F1B                    : COMPLETED | makespan=22.00 | util=72.73% | idle=24.00 | comm_hops=48
+  Interleaved 1F1B (v=2)  : COMPLETED | makespan=19.00 | util=84.21% | idle=12.00 | comm_hops=112
+
+[3/8] SCHEDULE VALIDATION
+  GPipe                   : PASSED (64/64 tasks)
+  1F1B                    : PASSED (64/64 tasks)
+  Interleaved 1F1B (v=2)  : PASSED (128/128 tasks)
+  Stage balancing (sim)   : unbalanced makespan=37.00 (59.5%) -> balanced=30.25 (72.7%), speedup=1.22x
+
+[4/8] MEMORY ANALYSIS
+  Modeled GPipe                 : sum_peak_units=32.00 | max_stage_mem(@16MB)=128.00 MB
+  Modeled 1F1B                  : sum_peak_units=10.00 | max_stage_mem(@16MB)=64.00 MB
+  Modeled Interleaved 1F1B (v=2): sum_peak_units=16.00 | max_stage_mem(@16MB)=88.00 MB
+  Measured vs Modeled (MLP MB=128): modeled=27.52 MB | allocated=30.49 MB | reserved=44.00 MB | error=-9.74%
+
+[5/8] MICRO-BATCH OPTIMIZATION (MODELED)
+  GPipe  budget= 96.0 MB -> selected: M=4 (mem=64.0 MB, tp=0.1695) [accepted=3, rejected=3]
+  1F1B   budget= 96.0 MB -> selected: M=32 (mem=64.0 MB, tp=0.2392) [accepted=6, rejected=0]
+  GPipe  budget= 48.0 MB -> selected: M=2 (mem=32.0 MB, tp=0.1282) [accepted=2, rejected=4]
+
+[6/8] GPU BENCHMARK (MEASURED)
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+PyTorch: 2.15.0+cu132 | CUDA: 13.2
+Config: samples=8192, effective_batch=128, epochs=3, trials=5
+Microbatch sizes: [16, 32, 64, 128]
+
+Warming up configurations...
+
+TRIAL 1/5: order [16, 128, 64, 32]
+  Microbatch  16:  19017.52 samples/s | 1.292s | alloc=52.88 MB | reserved=64.00 MB
+  Microbatch 128: 101524.14 samples/s | 0.242s | alloc=49.20 MB | reserved=64.00 MB
+  Microbatch  64:  64098.77 samples/s | 0.383s | alloc=53.45 MB | reserved=64.00 MB
+  Microbatch  32:  36263.98 samples/s | 0.678s | alloc=53.07 MB | reserved=64.00 MB
+
+TRIAL 2/5: order [16, 32, 64, 128]
+  Microbatch  16:  20628.66 samples/s | 1.191s | alloc=52.88 MB | reserved=64.00 MB
+  Microbatch  32:  41045.25 samples/s | 0.599s | alloc=53.07 MB | reserved=64.00 MB
+  Microbatch  64:  69152.47 samples/s | 0.355s | alloc=53.45 MB | reserved=64.00 MB
+  Microbatch 128:  93033.47 samples/s | 0.264s | alloc=49.20 MB | reserved=64.00 MB
+
+TRIAL 3/5: order [128, 64, 16, 32]
+  Microbatch 128:  96154.64 samples/s | 0.256s | alloc=49.20 MB | reserved=64.00 MB
+  Microbatch  64:  68163.64 samples/s | 0.361s | alloc=53.45 MB | reserved=64.00 MB
+  Microbatch  16:  22280.61 samples/s | 1.103s | alloc=52.88 MB | reserved=64.00 MB
+  Microbatch  32:  41576.26 samples/s | 0.591s | alloc=53.07 MB | reserved=64.00 MB
+
+TRIAL 4/5: order [64, 128, 32, 16]
+  Microbatch  64:  69448.86 samples/s | 0.354s | alloc=53.45 MB | reserved=64.00 MB
+  Microbatch 128:  99931.77 samples/s | 0.246s | alloc=49.20 MB | reserved=64.00 MB
+  Microbatch  32:  34314.06 samples/s | 0.716s | alloc=53.07 MB | reserved=64.00 MB
+  Microbatch  16:  20278.40 samples/s | 1.212s | alloc=52.88 MB | reserved=64.00 MB
+
+TRIAL 5/5: order [64, 32, 16, 128]
+  Microbatch  64:  67415.75 samples/s | 0.365s | alloc=53.45 MB | reserved=64.00 MB
+  Microbatch  32:  34338.00 samples/s | 0.716s | alloc=53.07 MB | reserved=64.00 MB
+  Microbatch  16:  20523.85 samples/s | 1.197s | alloc=52.88 MB | reserved=64.00 MB
+  Microbatch 128: 102379.78 samples/s | 0.240s | alloc=49.20 MB | reserved=64.00 MB
+
+FINAL AVERAGES (MEASURED)
+------------------------------------------------------------------------------------------------------
+Microbatch  Mean TP         Median TP       Std Dev       Mean Time   Alloc MB    Reserved MB 
+16          20545.81        20523.85        1164.48       1.199       52.88       64.00       
+32          37507.51        36263.98        3565.83       0.660       53.07       64.00       
+64          67655.90        68163.64        2146.11       0.364       53.45       64.00       
+128         98604.76        99931.77        3923.55       0.250       49.20       64.00       
+
+nvidia-smi snapshot: NVIDIA GeForce RTX 3050 6GB Laptop GPU, 97 %, 145 MiB, 6144 MiB
+
+Saved raw trials: C:\Users\dell\PipeOpt\results\experiments\demo_full\gpu_microbatch_repeated_raw.csv
+Saved summary   : C:\Users\dell\PipeOpt\results\experiments\demo_full\gpu_microbatch_repeated_summary.csv
+  GPU Best (MLP): MB=128 | throughput=98604.76 samples/s | time=0.250s | alloc=49.20 MB | reserved=64.00 MB
+
+===== MULTI-MODEL GPU BENCHMARK =====
+Benchmarking MLP (input=(512,))...
+  MLP                params=1,585,162 | tp= 35657.52 samples/s | time=0.058s | alloc=38.83 MB | reserved=62.00 MB
+Benchmarking CNN (input=(3, 32, 32))...
+  CNN                params=  620,810 | tp= 13509.23 samples/s | time=0.152s | alloc=51.41 MB | reserved=70.00 MB
+Benchmarking SmallResNet (input=(3, 32, 32))...
+  SmallResNet        params=  696,618 | tp=  3296.57 samples/s | time=0.621s | alloc=98.62 MB | reserved=105.00 MB
+Benchmarking SmallTransformer (input=(3, 32, 32))...
+  SmallTransformer   params=  623,114 | tp=  4620.35 samples/s | time=0.443s | alloc=44.47 MB | reserved=58.00 MB
+
+Saved: C:\Users\dell\PipeOpt\results\experiments\model_comparison.csv
+  2-stage split validation (single GPU, NOT multi-GPU): gradients_match=True (max_diff=1.58e-08)
+  Real multi-GPU NCCL execution: SKIPPED (only 1 physical GPU detected)
+
+[7/8] VISUALIZATION
+  Generated 12 graph(s) in graphs/
+    - graphs\pipeline_schedule_gpipe.png
+    - graphs\pipeline_schedule_1f1b.png
+    - graphs\pipeline_schedule_interleaved_1f1b.png
+    - graphs\pipeline_schedule_comparison.png
+    - graphs\utilization_comparison.png
+    - graphs\activation_comparison.png
+    - graphs\communication_overhead.png
+    - graphs\stage_imbalance_comparison.png
+    - graphs\optimizer_comparison.png
+    - graphs\memory_comparison.png
+    - graphs\microbatch_throughput.png
+    - graphs\model_comparison.png
+
+[8/8] FINAL VALIDATION
+  Core tests  : 119 passed, 1 skipped in 2.92s
+  Saved CSVs  : 4 file(s)
+  Saved graphs: 12 file(s)
+  Demo status : PASSED
+
+=========================================================
+                  PIPEOPT DEMO FINISHED
+=========================================================

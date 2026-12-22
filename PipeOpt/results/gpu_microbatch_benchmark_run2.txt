@@ -1,0 +1,28 @@
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+PyTorch: 2.15.0+cu132
+
+Running GPU microbatch benchmarks...
+
+Testing microbatch size: 16
+Time: 5.831s | Throughput: 4214.50 samples/s | Peak memory: 52.88 MB
+
+Testing microbatch size: 32
+Time: 1.435s | Throughput: 17124.11 samples/s | Peak memory: 53.07 MB
+
+Testing microbatch size: 64
+Time: 1.122s | Throughput: 21910.41 samples/s | Peak memory: 53.45 MB
+
+Testing microbatch size: 128
+Time: 0.946s | Throughput: 25984.24 samples/s | Peak memory: 49.20 MB
+
+
+FINAL RESULTS
+------------------------------------------------------------------------------
+Microbatch     Time (s)       Throughput          Peak Memory (MB)    
+------------------------------------------------------------------------------
+16             5.831          4214.50             52.88               
+32             1.435          17124.11            53.07               
+64             1.122          21910.41            53.45               
+128            0.946          25984.24            49.20               
+
+Results saved to: results/gpu_microbatch_benchmark.csv

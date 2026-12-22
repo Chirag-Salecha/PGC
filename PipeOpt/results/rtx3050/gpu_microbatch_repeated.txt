@@ -1,0 +1,44 @@
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+Running 5 trials per microbatch size.
+
+Warming up configurations...
+
+TRIAL 1: order [16, 128, 64, 32]
+Microbatch 16: 8312.67 samples/s, 2.956s, 52.88 MB
+Microbatch 128: 33511.74 samples/s, 0.733s, 49.20 MB
+Microbatch 64: 23004.86 samples/s, 1.068s, 53.45 MB
+Microbatch 32: 11717.77 samples/s, 2.097s, 53.07 MB
+
+TRIAL 2: order [16, 32, 64, 128]
+Microbatch 16: 7771.72 samples/s, 3.162s, 52.88 MB
+Microbatch 32: 12776.27 samples/s, 1.924s, 53.07 MB
+Microbatch 64: 22024.30 samples/s, 1.116s, 53.45 MB
+Microbatch 128: 36088.54 samples/s, 0.681s, 49.20 MB
+
+TRIAL 3: order [128, 64, 16, 32]
+Microbatch 128: 32300.82 samples/s, 0.761s, 49.20 MB
+Microbatch 64: 21861.54 samples/s, 1.124s, 53.45 MB
+Microbatch 16: 7473.66 samples/s, 3.288s, 52.88 MB
+Microbatch 32: 14689.16 samples/s, 1.673s, 53.07 MB
+
+TRIAL 4: order [64, 128, 32, 16]
+Microbatch 64: 21664.30 samples/s, 1.134s, 53.45 MB
+Microbatch 128: 30572.72 samples/s, 0.804s, 49.20 MB
+Microbatch 32: 13283.04 samples/s, 1.850s, 53.07 MB
+Microbatch 16: 7263.92 samples/s, 3.383s, 52.88 MB
+
+TRIAL 5: order [64, 32, 16, 128]
+Microbatch 64: 27055.63 samples/s, 0.908s, 53.45 MB
+Microbatch 32: 12532.40 samples/s, 1.961s, 53.07 MB
+Microbatch 16: 7991.00 samples/s, 3.075s, 52.88 MB
+Microbatch 128: 38359.64 samples/s, 0.641s, 49.20 MB
+
+FINAL AVERAGES
+-------------------------------------------------------------------------------------
+Microbatch   Mean throughput     Std deviation     Mean time      Peak memory    
+16           7762.59             414.43            3.173          52.88          
+32           12999.73            1100.70           1.901          53.07          
+64           23122.13            2258.64           1.070          53.45          
+128          34166.69            3086.32           0.724          49.20          
+
+Saved raw trials and summary in results/.

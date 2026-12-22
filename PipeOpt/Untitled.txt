@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Cache and temporary files
+.pytest_cache/
+.mypy_cache/
+*.log
+*.tmp
+
+# GPU and model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# OS files
+.DS_Store
+Thumbs.db

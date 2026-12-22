@@ -1,0 +1,15 @@
+Device: cuda
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+Epoch 1/3 | Loss: 2.3179
+Epoch 2/3 | Loss: 2.2069
+Epoch 3/3 | Loss: 1.8724
+
+===== SEQUENTIAL BASELINE RESULTS =====
+device: cuda
+num_samples: 8192
+batch_size: 128
+epochs: 3
+total_samples: 24576
+training_time_seconds: 0.7077637860002142
+throughput_samples_per_second: 34723.44938540351
+peak_gpu_memory_mb: 33.318359375

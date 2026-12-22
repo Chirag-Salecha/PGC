@@ -1,0 +1,46 @@
+
+HARDWARE-AWARE MICROBATCH OPTIMIZATION
+GPU memory budget: 48.00 MB
+
+  Microbatch |   Throughput |  Memory (MB) |     Status
+----------------------------------------------------------
+          16 |      7762.59 |        52.88 |   REJECTED
+          32 |     12999.73 |        53.07 |   REJECTED
+          64 |     23122.13 |        53.45 |   REJECTED
+         128 |     34166.69 |        49.20 |   REJECTED
+
+No configuration fits the specified memory budget.
+
+HARDWARE-AWARE MICROBATCH OPTIMIZATION
+GPU memory budget: 50.00 MB
+
+  Microbatch |   Throughput |  Memory (MB) |     Status
+----------------------------------------------------------
+          16 |      7762.59 |        52.88 |   REJECTED
+          32 |     12999.73 |        53.07 |   REJECTED
+          64 |     23122.13 |        53.45 |   REJECTED
+         128 |     34166.69 |        49.20 |   FEASIBLE
+
+OPTIMAL MEASURED CONFIGURATION
+Microbatch size : 128
+Throughput      : 34166.69 samples/second
+Execution time  : 0.724 seconds
+Peak memory     : 49.20 MB
+Throughput std  : 3086.32 samples/second
+
+HARDWARE-AWARE MICROBATCH OPTIMIZATION
+GPU memory budget: 52.00 MB
+
+  Microbatch |   Throughput |  Memory (MB) |     Status
+----------------------------------------------------------
+          16 |      7762.59 |        52.88 |   REJECTED
+          32 |     12999.73 |        53.07 |   REJECTED
+          64 |     23122.13 |        53.45 |   REJECTED
+         128 |     34166.69 |        49.20 |   FEASIBLE
+
+OPTIMAL MEASURED CONFIGURATION
+Microbatch size : 128
+Throughput      : 34166.69 samples/second
+Execution time  : 0.724 seconds
+Peak memory     : 49.20 MB
+Throughput std  : 3086.32 samples/second

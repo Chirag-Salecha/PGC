@@ -1,0 +1,15 @@
+
+===== NO COMMUNICATION OVERHEAD =====
+Communication cost: 0.0
+Makespan: 22.00
+Utilization: 72.73%
+
+===== LOW COMMUNICATION OVERHEAD =====
+Communication cost: 0.1
+Makespan: 23.60
+Utilization: 67.80%
+
+===== HIGH COMMUNICATION OVERHEAD =====
+Communication cost: 0.5
+Makespan: 30.00
+Utilization: 53.33%

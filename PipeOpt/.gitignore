@@ -1,0 +1,31 @@
+.venv/
+.venv-linux/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.streamlit/secrets.toml
+# local run outputs
+logs/
+results/demo/gpu/
+results/demo/results/
+results/experiments/demo_*/
+results/experiments/demo_schedules_*.csv
+# data and checkpoints
+data/
+*.pt
+*.pth
+*.ckpt
+*.zip

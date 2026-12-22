@@ -1,0 +1,9 @@
+
+===== PIPELINE SIMULATION RESULTS =====
+schedule: GPipe
+stages: 4
+microbatches: 8
+makespan: 22.0
+total_compute_time: 64.0
+utilization_percent: 72.72727272727273
+idle_time: 24.0

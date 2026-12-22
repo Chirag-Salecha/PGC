@@ -1,0 +1,16 @@
+
+===== BALANCED PIPELINE =====
+Makespan: 22.00
+Compute time: 64.00
+Utilization: 72.73%
+Idle time: 24.00
+
+===== UNBALANCED PIPELINE =====
+Makespan: 37.00
+Compute time: 88.00
+Utilization: 59.46%
+Idle time: 60.00
+
+===== COMPARISON =====
+Balanced makespan: 22.0
+Unbalanced makespan: 37.0

@@ -1,0 +1,62 @@
+
+=================================================================
+SCENARIO: BALANCED PIPELINE
+Forward stage times:  [1.0, 1.0, 1.0, 1.0]
+Backward stage times: [1.0, 1.0, 1.0, 1.0]
+=================================================================
+
+===== PIPEOPT ADAPTIVE MICROBATCH OPTIMIZER =====
+Pipeline stages: 4
+Activation size: 16 MB
+Per-stage memory budget: 96 MB
+Forward stage times: [1.0, 1.0, 1.0, 1.0]
+Backward stage times: [1.0, 1.0, 1.0, 1.0]
+Communication cost: 0.1
+
+Microbatches | Makespan | Peak Memory | Utilization | Throughput | Status
+--------------------------------------------------------------------------------------
+           1 |     8.60 |      16.00 MB |      23.26% |     0.1163 | FEASIBLE
+           2 |    10.60 |      32.00 MB |      37.74% |     0.1887 | FEASIBLE
+           4 |    15.00 |      64.00 MB |      53.33% |     0.2667 | FEASIBLE
+           8 |    23.60 |      64.00 MB |      67.80% |     0.3390 | FEASIBLE
+          16 |    40.80 |      64.00 MB |      78.43% |     0.3922 | FEASIBLE
+          32 |    75.20 |      64.00 MB |      85.11% |     0.4255 | FEASIBLE
+
+===== OPTIMAL CONFIGURATION =====
+Microbatches: 32
+Makespan: 75.20
+Estimated memory: 64.00 MB
+Utilization: 85.11%
+Throughput: 0.4255 microbatches/time unit
+
+=================================================================
+SCENARIO: UNBALANCED PIPELINE
+Forward stage times:  [1.0, 1.5, 2.0, 1.0]
+Backward stage times: [1.0, 1.5, 2.0, 1.0]
+=================================================================
+
+===== PIPEOPT ADAPTIVE MICROBATCH OPTIMIZER =====
+Pipeline stages: 4
+Activation size: 16 MB
+Per-stage memory budget: 96 MB
+Forward stage times: [1.0, 1.5, 2.0, 1.0]
+Backward stage times: [1.0, 1.5, 2.0, 1.0]
+Communication cost: 0.1
+
+Microbatches | Makespan | Peak Memory | Utilization | Throughput | Status
+--------------------------------------------------------------------------------------
+           1 |    11.60 |      16.00 MB |      23.71% |     0.0862 | FEASIBLE
+           2 |    13.60 |      32.00 MB |      40.44% |     0.1471 | FEASIBLE
+           4 |    21.80 |      64.00 MB |      50.46% |     0.1835 | FEASIBLE
+           8 |    37.80 |      64.00 MB |      58.20% |     0.2116 | FEASIBLE
+          16 |    69.80 |      64.00 MB |      63.04% |     0.2292 | FEASIBLE
+          32 |   133.80 |      64.00 MB |      65.77% |     0.2392 | FEASIBLE
+
+===== OPTIMAL CONFIGURATION =====
+Microbatches: 32
+Makespan: 133.80
+Estimated memory: 64.00 MB
+Utilization: 65.77%
+Throughput: 0.2392 microbatches/time unit
+
+Experiment completed.

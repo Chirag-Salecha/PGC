@@ -1,0 +1,5 @@
+model,parameters,input_shape,dataset_source,device,gpu_name,num_samples,effective_batch_size,microbatch_size,epochs,trials,mean_time_seconds,mean_throughput,median_throughput,std_throughput,peak_allocated_mb,peak_reserved_mb
+MLP,1585162,"(512,)",synthetic_mlp_512,cuda,NVIDIA GeForce RTX 3050 6GB Laptop GPU,1024,64,32,2,2,0.2754,7436.12,7436.12,4.69,38.83,62.0
+CNN,620810,"(3, 32, 32)",cifar10_shaped_synthetic_3x32x32,cuda,NVIDIA GeForce RTX 3050 6GB Laptop GPU,1024,64,32,2,2,0.327,6285.49,6285.49,539.64,51.41,70.0
+SmallResNet,696618,"(3, 32, 32)",cifar10_shaped_synthetic_3x32x32,cuda,NVIDIA GeForce RTX 3050 6GB Laptop GPU,1024,64,32,2,2,2.5528,842.13,842.13,259.12,98.62,105.0
+SmallTransformer,623114,"(3, 32, 32)",cifar10_shaped_synthetic_3x32x32,cuda,NVIDIA GeForce RTX 3050 6GB Laptop GPU,1024,64,32,2,2,1.3298,1657.01,1657.01,622.48,44.47,58.0

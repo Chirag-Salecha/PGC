@@ -1,0 +1,3 @@
+schedule,stages,microbatches,makespan,utilization_percent,idle_time,sum_peak_activations
+GPipe,4,8,22.0,72.72727272727273,24.0,32
+1F1B,4,8,22.0,72.72727272727273,24.0,10

@@ -1,0 +1,26 @@
+
+===== PIPEOPT MICROBatch OPTIMIZER =====
+Pipeline stages: 4
+Activation size: 16 MB
+Per-stage memory budget: 96 MB
+Schedule validation: PASSED
+Schedule validation: PASSED
+Schedule validation: PASSED
+Schedule validation: PASSED
+Schedule validation: PASSED
+Schedule validation: PASSED
+
+Microbatches | Makespan | Peak Memory | Throughput | Status
+--------------------------------------------------------------------
+           1 |     8.00 |      16.00 MB |     0.1250 | FEASIBLE
+           2 |    10.00 |      32.00 MB |     0.2000 | FEASIBLE
+           4 |    14.00 |      64.00 MB |     0.2857 | FEASIBLE
+           8 |    22.00 |      64.00 MB |     0.3636 | FEASIBLE
+          16 |    38.00 |      64.00 MB |     0.4211 | FEASIBLE
+          32 |    70.00 |      64.00 MB |     0.4571 | FEASIBLE
+
+===== OPTIMAL CONFIGURATION =====
+Microbatches: 32
+Makespan: 70.00
+Estimated memory: 64.00 MB
+Throughput: 0.4571 microbatches/time unit
